@@ -82,7 +82,10 @@ class BuildExt(build_ext):
         ct = self.compiler.compiler_type
         opts = self.c_opts.get(ct, [])
         link_opts = self.l_opts.get(ct, [])
-        if '-Wstrict-prototypes' in self.compiler.compiler_so:
+        if (
+            hasattr(self.compiler, 'compiler_so')
+            and '-Wstrict-prototypes' in self.compiler.compiler_so
+        ):
             self.compiler.compiler_so.remove('-Wstrict-prototypes')
         #super().build_extensions()
         if ct == 'unix':
